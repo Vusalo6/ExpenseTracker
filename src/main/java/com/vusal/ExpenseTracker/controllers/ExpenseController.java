@@ -1,6 +1,5 @@
 package com.vusal.ExpenseTracker.controllers;
 
-import com.vusal.ExpenseTracker.Entity.Category;
 import com.vusal.ExpenseTracker.Entity.Expense;
 import com.vusal.ExpenseTracker.dto.ExpenseResponseDtoList;
 import com.vusal.ExpenseTracker.dto.ExpenseRequestDto;
@@ -13,11 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 @RestController
 @RequestMapping("/expense")
@@ -46,31 +42,40 @@ public class ExpenseController {
             @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false)Period period,
             @RequestParam(required = false) LocalDate date){
-        ExpenseResponseDtoList responseDtoList= new ExpenseResponseDtoList();
+
 
        if (period!=null && date!=null){
            throw new IllegalArgumentException("Date and period cannot be used together");
        }
-       else if (jwt!=null && date!=null &&categoryId!=null) {
-           responseDtoList =  expenseService.findByUserAndCategoryAndDate(jwt.getSubject(),categoryId,date);
-       }
-       else if (jwt!=null && categoryId==null && period==null&& date==null ) {
-          responseDtoList = expenseService.getExpensesForAuthenticatedUser(jwt.getSubject());
-       }
-       else if (jwt!=null && date!=null && categoryId==null){
-           responseDtoList = expenseService.findByUserAndDate(jwt.getSubject(), date);
-       }
-        else if (jwt != null && categoryId!= null) {
-         responseDtoList =  expenseService
-                    .findByUserAndCategory
-                            (jwt.getSubject(),categoryId);
-        }
-        else if (jwt!=null && categoryId==null && period!=null){
-          responseDtoList=  expenseService.getByUserAndPeriod(jwt.getSubject(),period);
+
+       else if ( date!=null &&categoryId!=null) {
+           return expenseService.
+                   findByUserAndCategoryAndDate(jwt.getSubject(),categoryId,date);
        }
 
+       else if ( categoryId!=null && period != null) {
+           return expenseService.
+                   findByUserAndCategoryAndPeriod(jwt.getSubject(), categoryId,period);
 
-        return responseDtoList;
+       }
+
+       else if ( categoryId!= null) {
+           return expenseService
+                   .findByUserAndCategory
+                           (jwt.getSubject(),categoryId);
+       }
+
+       else if (date!=null ){
+           return expenseService.
+                   findByUserAndDate(jwt.getSubject(), date);
+       }
+
+         else if ( period!=null){
+          return expenseService.
+                  getByUserAndPeriod(jwt.getSubject(),period);
+       }
+
+        return  expenseService.getExpensesForAuthenticatedUser(jwt.getSubject());
 
 
     }

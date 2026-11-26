@@ -223,7 +223,8 @@ class ExpenseServiceTest {
             String email ="test@emai.com";
             Expense expense = new Expense();
 
-            when(expenseRepo.findByIdAndUser_Email(1L,email)).thenReturn(Optional.of(expense));
+            when(expenseRepo.findByIdAndUser_Email(1L,email))
+                    .thenReturn(Optional.of(expense));
             //Act
             expenseService.deleteExpense(1L,email);
             //Assert & Verify

@@ -28,7 +28,7 @@ public class CategoryController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public void createCategory(@Valid @RequestBody CategoryRequestDto category){
-        Category newCategory = new Category(); //is it correct ? bcs we dont set List expenses
+        Category newCategory = new Category(); //is it correct ? bcs we don't set List expenses
         newCategory.setName(category.getName());
         categoryService.saveCategory(newCategory);
     }

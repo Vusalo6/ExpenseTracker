@@ -15,9 +15,13 @@ public class AuthService {
         this.authenticationManager=authenticationManager;
         this.jwtService=jwtService;
     }
+
     public String authentication(LoginRequestDto dto){
-     Authentication authentication=  authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(dto.getEmail(),dto.getPassword()));
-     return jwtService.generateToken(authentication);
+     Authentication authentication =
+             authenticationManager.authenticate(
+                     new UsernamePasswordAuthenticationToken(dto.getEmail(),dto.getPassword()));
+     return
+             jwtService.generateToken(authentication);
     }
 
 
